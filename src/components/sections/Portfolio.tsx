@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react"
 import { Moon, Sun, Lock, Monitor } from "lucide-react"
 import { useTheme } from "../../hooks/use-theme"
+import { useLanguage } from "../../hooks/use-language"
 import { useAdminShortcut } from "../../hooks/use-admin"
 import { Button } from "../ui/button"
 import { Input } from "../ui/forms"
@@ -18,6 +19,7 @@ import { motion, useScroll, useSpring } from "framer-motion"
 
 export default function Portfolio() {
   const { theme, setTheme } = useTheme()
+  const { language, setLanguage, t } = useLanguage()
   const [scrolled, setScrolled] = useState(false)
   const [loading, setLoading] = useState(true)
   
@@ -70,14 +72,24 @@ export default function Portfolio() {
           </div>
           
           <nav className="hidden md:flex items-center justify-center flex-1 gap-6 text-sm font-medium text-muted-foreground">
-            <a href="#about" className="hover:text-primary hover:bg-primary/10 px-3 py-1.5 rounded-full transition-all">About</a>
-            <a href="#experience" className="hover:text-primary hover:bg-primary/10 px-3 py-1.5 rounded-full transition-all">Experience</a>
-            <a href="#credentials" className="hover:text-primary hover:bg-primary/10 px-3 py-1.5 rounded-full transition-all">Credentials</a>
-            <a href="#projects" className="hover:text-primary hover:bg-primary/10 px-3 py-1.5 rounded-full transition-all">Work</a>
-            <a href="#contact" className="hover:text-primary hover:bg-primary/10 px-3 py-1.5 rounded-full transition-all">Contact</a>
+            <a href="#about" className="hover:text-primary hover:bg-primary/10 px-3 py-1.5 rounded-full transition-all">{t('nav.about')}</a>
+            <a href="#experience" className="hover:text-primary hover:bg-primary/10 px-3 py-1.5 rounded-full transition-all">{t('nav.experience')}</a>
+            <a href="#credentials" className="hover:text-primary hover:bg-primary/10 px-3 py-1.5 rounded-full transition-all">{t('nav.credentials')}</a>
+            <a href="#projects" className="hover:text-primary hover:bg-primary/10 px-3 py-1.5 rounded-full transition-all">{t('nav.work')}</a>
+            <a href="#contact" className="hover:text-primary hover:bg-primary/10 px-3 py-1.5 rounded-full transition-all">{t('nav.contact')}</a>
           </nav>
           
           <div className="flex items-center gap-1 bg-secondary/50 p-1 rounded-full border border-border/50 flex-shrink-0">
+            <Button
+              variant="ghost"
+              size="sm"
+              onClick={() => setLanguage(language === 'en' ? 'id' : 'en')}
+              className="rounded-full h-8 px-3 font-semibold text-xs transition-colors hover:bg-primary/20 hover:text-primary text-muted-foreground"
+              title="Toggle Language"
+            >
+              {language.toUpperCase()}
+            </Button>
+            <div className="w-[1px] h-4 bg-border/50 mx-1"></div>
             <Button 
               variant="ghost" 
               size="icon" 

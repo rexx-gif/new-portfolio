@@ -7,7 +7,17 @@ export function useProjects() {
     const saved = localStorage.getItem('portfolio-projects');
     if (saved) {
       try {
-        return JSON.parse(saved);
+        const parsed = JSON.parse(saved) as Project[];
+        const parsedMap = new Map(parsed.map(p => [p.id, p]));
+        
+        // Combine parsed with initialProjects (to ensure new mock projects appear)
+        const combined = [...parsed];
+        initialProjects.forEach(p => {
+          if (!parsedMap.has(p.id)) {
+            combined.push(p);
+          }
+        });
+        return combined;
       } catch {
         return initialProjects;
       }

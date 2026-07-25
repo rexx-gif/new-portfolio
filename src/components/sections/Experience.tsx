@@ -1,43 +1,45 @@
 import { motion } from "framer-motion"
 import { Badge } from "../ui/badge"
 import { Rocket, GraduationCap, Star } from "lucide-react"
+import { useLanguage } from "../../hooks/use-language"
 
 const experiences = [
   {
     id: 1,
-    title: "Software Engineering (RPL)",
+    title: "Rekayasa Perangkat Lunak",
     company: "SMKN 1 Bondowoso",
-    date: "2023 - Present",
-    description: "Deepening my skills in fullstack development. Currently undertaking an internship where I build real-world applications. Focusing on scalable architecture, clean code, and working as a team to deliver production-ready software.",
-    tags: ["Laravel", "Flutter", "React", "MySQL"],
+    date: "2024 - Sekarang",
+    description: "Menempuh pendidikan kejuruan jurusan Rekayasa Perangkat Lunak (RPL).",
+    tags: ["RPL", "SMK"],
     icon: <Rocket className="w-6 h-6" />
   },
   {
     id: 2,
-    title: "Middle School Journey",
-    company: "SMP",
-    date: "2020 - 2023",
-    description: "During my middle school years, I started exploring basic computer logic and familiarizing myself with how digital systems work. This curiosity laid the foundation for my future in software engineering.",
-    tags: ["Curiosity", "Basic Logic", "Computer Literacy"],
+    title: "Sekolah Menengah Pertama",
+    company: "SMPN 2 Bondowoso",
+    date: "2021 - 2024",
+    description: "Menempuh pendidikan sekolah menengah pertama.",
+    tags: ["SMP"],
     icon: <GraduationCap className="w-6 h-6" />
   },
   {
     id: 3,
-    title: "Early School Years",
-    company: "SD",
-    date: "2014 - 2020",
-    description: "My first introduction to computers. Spending time playing around with basic software and discovering a natural interest in technology that would eventually become my passion.",
-    tags: ["Exploration", "Early Interest"],
+    title: "Sekolah Dasar",
+    company: "SDN Badean 1",
+    date: "2015 - 2021",
+    description: "Menempuh pendidikan sekolah dasar.",
+    tags: ["SD"],
     icon: <Star className="w-6 h-6" />
   }
 ]
 
 export default function Experience() {
+  const { t } = useLanguage()
   return (
     <section id="experience" className="py-12 md:py-20 px-4 md:px-8 w-full max-w-5xl mx-auto overflow-hidden">
       <div className="mb-16 text-center">
-        <h2 className="text-4xl font-black mb-4 tracking-tight">Experience & Education</h2>
-        <p className="text-muted-foreground text-lg">My journey in software development.</p>
+        <h2 className="text-4xl font-black mb-4 tracking-tight">{t('experience.title')}</h2>
+        <p className="text-muted-foreground text-lg">{t('experience.subtitle')}</p>
       </div>
 
       <div className="relative w-full max-w-4xl mx-auto">

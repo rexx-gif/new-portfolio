@@ -4,39 +4,59 @@ import { Card, CardContent } from "../ui/card"
 import { Award, ExternalLink } from "lucide-react"
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from "../ui/dialog"
 import { Button } from "../ui/button"
+import { useLanguage } from "../../hooks/use-language"
 
 const credentials = [
   {
     id: 1,
-    title: "Junior Web Developer",
-    issuer: "Badan Nasional Sertifikasi Profesi (BNSP)",
+    title: "Juara 1 Web Design Competition",
+    issuer: "Univ. Muhammadiyah Jember · Innotech",
     date: "2025",
-    description: "Certified competency in building modern web applications, encompassing frontend design and backend integration.",
-    imageUrl: "https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?q=80&w=2070&auto=format&fit=crop",
+    description: "Achieved 1st place in the Web Design Competition hosted by Universitas Muhammadiyah Jember.",
+    imageUrl: "/images/certi/innotech.jpg",
     link: "#"
   },
   {
     id: 2,
-    title: "Flutter Mobile Development",
-    issuer: "Dicoding Academy",
-    date: "2024",
-    description: "Completed comprehensive training on cross-platform mobile app development using Flutter and Dart.",
-    imageUrl: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?q=80&w=2070&auto=format&fit=crop",
+    title: "Participant UI/UX Competition",
+    issuer: "HIMSI Unair · ISAC",
+    date: "2025",
+    description: "Participated in the UI/UX Competition held by HIMSI Universitas Airlangga.",
+    imageUrl: "/images/certi/isac.jpeg",
     link: "#"
   },
   {
     id: 3,
-    title: "Laravel Framework Specialist",
-    issuer: "Web Programming UNPAS",
+    title: "Peserta Pelatihan IT (LATIKA)",
+    issuer: "Dinas Pendidikan Prov. Jawa Timur",
+    date: "2025",
+    description: "Participated in IT training held by the Department of Education of East Java.",
+    imageUrl: "/images/certi/latika.jpeg",
+    link: "#"
+  },
+  {
+    id: 4,
+    title: "Best Project Award",
+    issuer: "SMKN 1 Bondowoso",
+    date: "2025",
+    description: "Awarded Best Project at SMKN 1 Bondowoso for outstanding implementation.",
+    imageUrl: "/images/certi/best-project.jpeg",
+    link: "#"
+  },
+  {
+    id: 5,
+    title: "Sertifikat Bahasa Inggris",
+    issuer: "TITO ENGLISH COURSE",
     date: "2024",
-    description: "Mastered MVC architecture, ORM, and secure API development using the Laravel framework.",
-    imageUrl: "https://images.unsplash.com/photo-1555066931-4365d14bab8c?q=80&w=2070&auto=format&fit=crop",
+    description: "English language proficiency certification.",
+    imageUrl: "/images/certi/course.jpeg",
     link: "#"
   }
 ]
 
 export default function Credentials() {
   const [selectedCert, setSelectedCert] = useState<typeof credentials[0] | null>(null)
+  const { t } = useLanguage()
 
   return (
     <section id="credentials" className="py-12 md:py-20 px-4 md:px-8 max-w-7xl mx-auto scroll-mt-20">
@@ -48,8 +68,8 @@ export default function Credentials() {
       >
         <div className="mb-12 flex flex-col md:flex-row md:items-end justify-between gap-4">
           <div>
-            <h2 className="text-3xl font-bold mb-4">Credentials & Certifications</h2>
-            <p className="text-muted-foreground">Recognitions of my skills and continuous learning.</p>
+            <h2 className="text-3xl font-bold mb-4">{t('credentials.title')}</h2>
+            <p className="text-muted-foreground">{t('credentials.subtitle')}</p>
           </div>
           <Award className="w-12 h-12 text-primary opacity-50 hidden md:block" />
         </div>
@@ -80,9 +100,6 @@ export default function Credentials() {
                     <div className="p-2 bg-primary/10 rounded-lg text-primary">
                       <Award className="w-6 h-6" />
                     </div>
-                    <a href={cred.link} className="text-muted-foreground hover:text-primary transition-colors z-20">
-                      <ExternalLink className="w-5 h-5" />
-                    </a>
                   </div>
                   <h3 className="font-semibold text-lg mb-1 group-hover:text-primary transition-colors">{cred.title}</h3>
                   <p className="text-primary text-sm font-medium mb-4">{cred.issuer} • {cred.date}</p>
@@ -131,7 +148,7 @@ export default function Credentials() {
                 <div className="flex pt-6 border-t border-border/50">
                   <Button asChild className="w-full sm:w-auto rounded-full">
                     <a href={selectedCert.link} target="_blank" rel="noopener noreferrer">
-                      <ExternalLink className="w-4 h-4 mr-2" /> Verify Certificate
+                      <ExternalLink className="w-4 h-4 mr-2" /> {t('credentials.verify')}
                     </a>
                   </Button>
                 </div>

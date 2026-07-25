@@ -5,10 +5,12 @@ import type { Project } from "../../types"
 import { Badge } from "../ui/badge"
 import { Button } from "../ui/button"
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from "../ui/dialog"
-import { ExternalLink, Code2, Maximize2, ChevronRight, ChevronLeft } from "lucide-react"
+import { ExternalLink, Maximize2, ChevronRight, ChevronLeft, Smartphone, Code2 } from "lucide-react"
+import { useLanguage } from "../../hooks/use-language"
 
 export default function Projects() {
   const { projects } = useProjects()
+  const { t } = useLanguage()
   const [selectedProject, setSelectedProject] = useState<Project | null>(null)
   const [currentIndex, setCurrentIndex] = useState(0)
   
@@ -106,11 +108,12 @@ export default function Projects() {
         
         {/* Right Side - Project Info (Desktop) / Top Info (Mobile) */}
         <div className="w-full lg:w-1/2 flex flex-col text-center lg:text-left order-1 lg:order-2">
-          <h2 className="text-4xl lg:text-5xl font-black mb-6 tracking-tight">Featured Projects</h2>
-          <p className="text-muted-foreground text-lg mb-8 leading-relaxed">
-            A selection of my best projects, highlighting my expertise in web and mobile development. 
-            Swipe or click through the stack to see what I've been building.
-          </p>
+          <div className="mb-16 text-center lg:text-left">
+            <h2 className="text-4xl lg:text-5xl font-black mb-6 tracking-tight">{t('projects.title')}</h2>
+            <p className="text-muted-foreground text-lg mb-8 leading-relaxed">
+              {t('projects.subtitle')}
+            </p>
+          </div>
           
           <AnimatePresence mode="wait">
             {projects.map((project, index) => {
@@ -148,13 +151,24 @@ export default function Projects() {
               transition={{ type: "spring", bounce: 0.3, duration: 0.5 }}
               className="flex flex-col h-full overflow-hidden"
             >
-              {/* Better Image Handling - Object Contain to prevent squishing */}
+              {/* Better Image/Video Handling */}
               <div className="relative w-full h-48 md:h-72 bg-black/90 flex items-center justify-center p-4 shrink-0">
-                <img 
-                  src={selectedProject.imageUrl} 
-                  alt={selectedProject.title}
-                  className="max-w-full max-h-full object-contain rounded-lg shadow-2xl"
-                />
+                {selectedProject.videoUrl ? (
+                  <video 
+                    src={selectedProject.videoUrl} 
+                    autoPlay 
+                    loop 
+                    muted 
+                    playsInline
+                    className="max-w-full max-h-full object-contain rounded-lg shadow-2xl"
+                  />
+                ) : (
+                  <img 
+                    src={selectedProject.imageUrl} 
+                    alt={selectedProject.title}
+                    className="max-w-full max-h-full object-contain rounded-lg shadow-2xl"
+                  />
+                )}
               </div>
               
               <div className="p-6 md:p-8 overflow-y-auto flex-1">
@@ -165,12 +179,47 @@ export default function Projects() {
                   </DialogDescription>
                 </DialogHeader>
                 
-                <div className="my-6">
-                  <h4 className="font-bold text-xl mb-3 text-primary">Overview & Architecture</h4>
-                  <p className="text-muted-foreground leading-relaxed text-sm md:text-base">
-                    {selectedProject.longDescription || selectedProject.description}
-                  </p>
-                </div>
+                {(selectedProject.problem || selectedProject.solution) ? (
+                  <div className="my-6 space-y-6">
+                    {selectedProject.problem && (
+                      <div className="bg-destructive/5 rounded-xl p-4 border border-destructive/10">
+                        <h4 className="font-semibold mb-2 flex items-center gap-2">
+                          <span className="w-1.5 h-1.5 rounded-full bg-destructive"></span>
+                          {t('projects.problem')}
+                        </h4>
+                        <p className="text-sm text-muted-foreground leading-relaxed">
+                          {selectedProject.problem}
+                        </p>
+                      </div>
+                    )}
+                    {selectedProject.solution && (
+                      <div className="bg-background/50 rounded-xl p-4 border border-border/50">
+                        <h4 className="font-semibold mb-2 flex items-center gap-2">
+                          <span className="w-1.5 h-1.5 rounded-full bg-primary"></span>
+                          {t('projects.solution')}
+                        </h4>
+                        <p className="text-sm text-muted-foreground leading-relaxed">
+                          {selectedProject.solution}
+                        </p>
+                      </div>
+                    )}
+                    {selectedProject.technicalHighlight && (
+                      <div className="bg-primary/5 rounded-xl p-4 border border-primary/10">
+                        <h4 className="font-semibold text-primary mb-2 text-sm uppercase tracking-wider">{t('projects.technicalHighlight')}</h4>
+                        <p className="text-sm text-muted-foreground leading-relaxed">
+                          {selectedProject.technicalHighlight}
+                        </p>
+                      </div>
+                    )}
+                  </div>
+                ) : (
+                  <div className="my-6">
+                    <h4 className="font-bold text-xl mb-3 text-primary">Overview & Architecture</h4>
+                    <p className="text-muted-foreground leading-relaxed text-sm md:text-base">
+                      {selectedProject.longDescription || selectedProject.description}
+                    </p>
+                  </div>
+                )}
                 
                 <div className="mb-8">
                   <h4 className="font-bold text-xl mb-3 text-primary">Technologies</h4>
@@ -185,14 +234,21 @@ export default function Projects() {
                   {selectedProject.demoUrl && (
                     <Button asChild className="flex-1 md:flex-none min-w-[140px] rounded-full">
                       <a href={selectedProject.demoUrl} target="_blank" rel="noopener noreferrer">
-                        <ExternalLink className="w-4 h-4 mr-2" /> Live Demo
+                        <ExternalLink className="w-4 h-4 mr-2" /> {t('projects.visitProject')}
                       </a>
                     </Button>
                   )}
                   {selectedProject.githubUrl && (
                     <Button variant="outline" asChild className="flex-1 md:flex-none min-w-[140px] rounded-full">
                       <a href={selectedProject.githubUrl} target="_blank" rel="noopener noreferrer">
-                        <Code2 className="w-4 h-4 mr-2" /> Source Code
+                        <Code2 className="w-4 h-4 mr-2" /> {t('projects.viewSource')}
+                      </a>
+                    </Button>
+                  )}
+                  {selectedProject.downloadUrl && (
+                    <Button variant="secondary" asChild className="flex-1 md:flex-none min-w-[140px] rounded-full bg-green-500/10 text-green-500 hover:bg-green-500/20 border border-green-500/20">
+                      <a href={selectedProject.downloadUrl} download>
+                        <Smartphone className="w-4 h-4 mr-2" /> {t('projects.downloadApp')}
                       </a>
                     </Button>
                   )}

@@ -52,7 +52,7 @@ export default function Projects() {
                 }}
                 exit={{ opacity: 0, scale: 1.1, y: -100 }}
                 transition={{ duration: 0.5, type: "spring", bounce: 0.3 }}
-                className={`absolute w-full max-w-md md:max-w-xl rounded-3xl overflow-hidden border border-border/50 bg-card shadow-[0_20px_50px_rgba(0,0,0,0.4)] flex flex-col h-[350px] md:h-[400px] cursor-pointer group origin-bottom`}
+                className={`absolute w-full max-w-md md:max-w-xl aspect-[16/10] rounded-2xl overflow-hidden border border-border/50 bg-card shadow-[0_20px_50px_rgba(0,0,0,0.4)] flex flex-col cursor-pointer group origin-bottom`}
                 onClick={() => {
                   if (isFront) {
                     setSelectedProject(project)
@@ -61,32 +61,24 @@ export default function Projects() {
                   }
                 }}
               >
-                {/* Image Area */}
-                <div className="relative h-[180px] md:h-[200px] w-full overflow-hidden bg-muted/20">
-                  <div 
-                    className="w-full h-full bg-cover bg-center transition-transform duration-700 group-hover:scale-105"
-                    style={{ backgroundImage: `url(${project.imageUrl})` }}
+                {/* Full Landscape Image Showcase */}
+                <div className="relative w-full h-full overflow-hidden bg-[#0A0A0A] p-2 flex items-center justify-center">
+                  <img 
+                    src={project.imageUrl} 
+                    alt={project.title} 
+                    className="w-full h-full object-contain rounded-xl transition-transform duration-700 group-hover:scale-105"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-background to-transparent opacity-90"></div>
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-40 group-hover:opacity-10 transition-opacity rounded-xl pointer-events-none" />
                   
                   {isFront && (
-                    <div className="absolute top-4 right-4 bg-background/50 backdrop-blur-md p-2 rounded-full opacity-0 group-hover:opacity-100 transition-opacity z-20">
+                    <div className="absolute top-4 right-4 bg-background/80 backdrop-blur-md p-2 rounded-full opacity-0 group-hover:opacity-100 transition-opacity z-20 shadow-lg">
                       <Maximize2 className="w-5 h-5 text-primary" />
                     </div>
                   )}
-                </div>
-                
-                {/* Content Area */}
-                <div className="p-6 md:p-8 flex flex-col flex-1 relative z-10 bg-background/80 backdrop-blur-xl">
-                  <h3 className={`text-2xl font-bold mb-2 transition-colors ${isFront ? 'group-hover:text-primary' : ''}`}>{project.title}</h3>
-                  <p className="text-muted-foreground text-sm line-clamp-2 mb-4 flex-1">{project.description}</p>
-                  <div className="flex flex-wrap gap-2 mt-auto">
-                    {project.tags.slice(0, 3).map(tag => (
-                      <Badge key={tag} variant="secondary" className="bg-secondary/50">{tag}</Badge>
-                    ))}
-                    {project.tags.length > 3 && (
-                      <Badge variant="outline">+{project.tags.length - 3}</Badge>
-                    )}
+                  <div className="absolute bottom-4 left-4 z-20">
+                    <span className="text-xs font-mono text-white/90 bg-black/70 backdrop-blur-md px-3 py-1.5 rounded-full border border-white/20 shadow-md">
+                      {project.tags[0]}
+                    </span>
                   </div>
                 </div>
               </motion.div>
@@ -106,11 +98,11 @@ export default function Projects() {
         </div>
         </div>
         
-        {/* Right Side - Project Info (Desktop) / Top Info (Mobile) */}
+        {/* Right Side - Project Info & Details */}
         <div className="w-full lg:w-1/2 flex flex-col text-center lg:text-left order-1 lg:order-2">
-          <div className="mb-16 text-center lg:text-left">
-            <h2 className="text-4xl lg:text-5xl font-black mb-6 tracking-tight">{t('projects.title')}</h2>
-            <p className="text-muted-foreground text-lg mb-8 leading-relaxed">
+          <div className="mb-8 text-center lg:text-left">
+            <h2 className="text-3xl lg:text-4xl font-black mb-3 tracking-tight">{t('projects.title')}</h2>
+            <p className="text-muted-foreground text-base leading-relaxed">
               {t('projects.subtitle')}
             </p>
           </div>

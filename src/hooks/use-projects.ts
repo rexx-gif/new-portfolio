@@ -8,16 +8,14 @@ export function useProjects() {
     if (saved) {
       try {
         const parsed = JSON.parse(saved) as Project[];
-        const parsedMap = new Map(parsed.map(p => [p.id, p]));
+        // Filter out old initial IDs ('1', '2') that are no longer present in initialProjects
+        const oldInitialIds = new Set(['1', '2', '3', '4', '5', '6', 'pos-pkl']);
         
-        // Combine parsed with initialProjects (to ensure new mock projects appear)
-        const combined = [...parsed];
-        initialProjects.forEach(p => {
-          if (!parsedMap.has(p.id)) {
-            combined.push(p);
-          }
-        });
-        return combined;
+        // Keep custom user-added projects from admin (IDs not in oldInitialIds)
+        const customProjects = parsed.filter(p => !oldInitialIds.has(p.id));
+        
+        // Combine current initialProjects + user custom projects
+        return [...initialProjects, ...customProjects];
       } catch {
         return initialProjects;
       }

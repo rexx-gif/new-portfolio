@@ -49,7 +49,7 @@ export default function Experience() {
             className="absolute top-0 left-0 w-full bg-gradient-to-b from-primary via-primary to-transparent shadow-[0_0_15px_rgba(37,99,235,0.8)]"
             initial={{ height: "0%" }}
             whileInView={{ height: "100%" }}
-            viewport={{ once: true }}
+            viewport={{ amount: 0.2 }}
             transition={{ duration: 1.5, ease: "easeInOut" }}
           />
         </div>
@@ -65,7 +65,7 @@ export default function Experience() {
                   className={`hidden md:block w-5/12 ${isEven ? 'text-right pr-12' : 'order-last text-left pl-12'}`}
                   initial={{ opacity: 0, x: isEven ? -50 : 50 }}
                   whileInView={{ opacity: 1, x: 0 }}
-                  viewport={{ once: true, margin: "-100px" }}
+                  viewport={{ amount: 0.2, margin: "-50px" }}
                   transition={{ duration: 0.6, type: "spring", bounce: 0.4 }}
                 >
                   <div className="bg-card/50 backdrop-blur-md border border-border/50 p-6 rounded-2xl shadow-xl group-hover:border-primary/50 transition-colors">
@@ -90,7 +90,7 @@ export default function Experience() {
                   className="absolute left-[40px] md:left-1/2 w-14 h-14 bg-background border-4 border-primary rounded-full flex items-center justify-center text-primary z-10 -translate-x-1/2 shadow-[0_0_20px_rgba(37,99,235,0.4)] group-hover:scale-110 group-hover:bg-primary group-hover:text-primary-foreground transition-all duration-300"
                   initial={{ scale: 0, opacity: 0 }}
                   whileInView={{ scale: 1, opacity: 1 }}
-                  viewport={{ once: true, margin: "-100px" }}
+                  viewport={{ amount: 0.2, margin: "-50px" }}
                   transition={{ duration: 0.4, delay: 0.2 }}
                 >
                   {exp.icon}
@@ -101,7 +101,7 @@ export default function Experience() {
                   className="w-full pl-[90px] md:hidden"
                   initial={{ opacity: 0, x: 20 }}
                   whileInView={{ opacity: 1, x: 0 }}
-                  viewport={{ once: true, margin: "-50px" }}
+                  viewport={{ amount: 0.2, margin: "-50px" }}
                   transition={{ duration: 0.5 }}
                 >
                   <div className="bg-card/50 backdrop-blur-md border border-border/50 p-5 rounded-2xl shadow-xl group-hover:border-primary/50 transition-colors">

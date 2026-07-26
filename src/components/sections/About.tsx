@@ -7,11 +7,11 @@ import { useLanguage } from "../../hooks/use-language"
 export default function About() {
   const { t } = useLanguage()
   return (
-    <section id="about" className="py-12 md:py-20 px-4 md:px-8 max-w-6xl mx-auto">
+    <section id="about" className="py-10 md:py-16 px-4 md:px-8 max-w-5xl mx-auto">
       <motion.div
         initial={{ opacity: 0, y: 20 }}
         whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true }}
+        viewport={{ amount: 0.2 }}
         transition={{ duration: 0.5 }}
       >
         <div className="relative mb-16 flex flex-col items-center justify-center">
@@ -28,12 +28,12 @@ export default function About() {
               </defs>
             </svg>
           </div>
-          <h2 className="text-4xl font-black mb-2 bg-background px-6 py-2 rounded-full border border-border/50 shadow-lg">{t('about.title')}</h2>
+          <h2 className="text-3xl font-bold mb-2 bg-background px-6 py-2 rounded-full border border-border/50 shadow-lg">{t('about.title')}</h2>
         </div>
         
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-6">
           <Card className="overflow-hidden border-border/50 bg-card/50 backdrop-blur-sm shadow-lg hover:-translate-y-1 hover:border-primary/50 hover:shadow-[0_0_30px_rgba(37,99,235,0.2)] transition-all duration-300">
-            <CardContent className="p-8 h-full flex flex-col justify-center">
+            <CardContent className="p-6 h-full flex flex-col justify-center">
               <h3 className="text-xl font-semibold mb-4">{t('about.background')}</h3>
               <p className="text-muted-foreground leading-relaxed mb-4">
                 {t('about.backgroundDesc1')}
@@ -49,7 +49,7 @@ export default function About() {
           </Card>
           
           <Card className="border-border/50 bg-card/50 backdrop-blur-sm shadow-lg hover:-translate-y-1 hover:border-primary/50 hover:shadow-[0_0_30px_rgba(37,99,235,0.2)] transition-all duration-300">
-            <CardContent className="p-8 h-full flex flex-col justify-center">
+            <CardContent className="p-6 h-full flex flex-col justify-center">
               <h3 className="text-xl font-semibold mb-6 flex items-center gap-2">
                 <Monitor className="w-5 h-5 text-primary" /> {t('about.setup')}
               </h3>

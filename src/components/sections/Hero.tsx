@@ -30,48 +30,32 @@ export default function Hero() {
         transition={{ duration: 8, repeat: Infinity, ease: "easeInOut" }} 
       />
 
-      {/* Floating Animated Badges */}
-      <motion.div 
-        className="hidden lg:flex items-center gap-2 absolute top-28 left-[45%] p-3 rounded-2xl bg-card/60 border border-primary/30 backdrop-blur-md text-primary font-mono text-xs shadow-2xl pointer-events-none z-20"
-        animate={{ y: [0, -12, 0], rotate: [0, 2, 0] }}
-        transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
-      >
-        <span className="w-2 h-2 rounded-full bg-primary animate-pulse"></span>
-        <span>⚡ Fullstack Solutions</span>
-      </motion.div>
 
-      <motion.div 
-        className="hidden lg:flex items-center gap-2 absolute bottom-24 left-[20%] p-3 rounded-2xl bg-card/60 border border-purple-500/30 backdrop-blur-md text-purple-400 font-mono text-xs shadow-2xl pointer-events-none z-20"
-        animate={{ y: [0, 15, 0], rotate: [0, -3, 0] }}
-        transition={{ duration: 5, repeat: Infinity, ease: "easeInOut" }}
-      >
-        <span>🚀 Web & Mobile</span>
-      </motion.div>
       
       <div className="flex-1 flex flex-col items-start justify-center md:pr-12 text-left z-10 w-full mt-12 md:mt-0">
 
         
         <div className="w-full relative mb-6">
-          <div className="font-mono text-sm md:text-base text-primary/80 mb-2 flex items-center gap-2">
+          <div className="font-mono text-xs md:text-sm text-primary/80 mb-2 flex items-center gap-2">
             <span>putra@ubuntu:~$</span>
             <span className="text-muted-foreground">./start-portfolio.sh</span>
           </div>
-          <div className="text-xl md:text-2xl font-bold mb-2 text-foreground/80">{t('hero.greeting')}</div>
-          <h1 className="text-3xl md:text-4xl lg:text-5xl font-black leading-[1.1] tracking-tighter uppercase text-transparent bg-clip-text bg-gradient-to-br from-foreground to-foreground/50 break-words max-w-2xl flex items-center flex-wrap">
+          <div className="text-lg md:text-xl font-bold mb-2 text-foreground/80">{t('hero.greeting')}</div>
+          <h1 className="text-2xl md:text-3xl lg:text-4xl font-extrabold leading-[1.15] tracking-tight uppercase text-transparent bg-clip-text bg-gradient-to-br from-foreground to-foreground/50 break-words max-w-2xl flex items-center flex-wrap">
             <SplitText text="Septiyan Bintang Ramadhan Putra." />
           </h1>
           
           <motion.div 
-            className="flex flex-wrap items-center gap-4 mt-2"
+            className="flex flex-wrap items-center gap-3 mt-2"
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.5, duration: 0.5 }}
           >
-            <div className="text-sm md:text-base lg:text-lg font-medium tracking-normal normal-case text-foreground/80 bg-background/50 backdrop-blur-md px-3 py-1.5 md:px-4 md:py-2 rounded-full border border-border/50 shadow-xl">
+            <div className="text-xs md:text-sm font-medium tracking-normal normal-case text-foreground/80 bg-background/50 backdrop-blur-md px-3 py-1.5 rounded-full border border-border/50 shadow-lg">
               {t('hero.role')}
             </div>
             
-            <Badge variant="secondary" className="px-3 py-1.5 md:px-4 md:py-2 text-xs md:text-sm rounded-full border border-primary/20 bg-primary/10 text-primary flex items-center h-[34px] md:h-[42px] shadow-xl">
+            <Badge variant="secondary" className="px-3 py-1.5 text-xs rounded-full border border-primary/20 bg-primary/10 text-primary flex items-center h-[32px] md:h-[36px] shadow-lg">
               <span className="relative flex h-2 w-2 mr-2">
                 <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-primary opacity-75"></span>
                 <span className="relative inline-flex rounded-full h-2 w-2 bg-primary"></span>
@@ -83,7 +67,7 @@ export default function Hero() {
         
         <TypewriterText 
           text={t('hero.description')}
-          className="text-base md:text-lg text-muted-foreground max-w-xl mb-6 md:mb-8 leading-relaxed min-h-[60px]"
+          className="text-sm md:text-base text-muted-foreground max-w-xl mb-5 md:mb-6 leading-relaxed min-h-[50px]"
           delay={0.8}
         />
         
@@ -131,7 +115,7 @@ export default function Hero() {
       </div>
 
       {/* Lanyard Area */}
-      <div className="flex-1 w-full h-[400px] md:h-[75vh] flex items-center justify-center relative mt-4 md:mt-0 overflow-visible z-20">
+      <div className="flex-1 w-full h-[350px] md:h-[500px] flex items-center justify-center relative mt-4 md:mt-0 overflow-hidden md:overflow-visible z-10 touch-pan-y" style={{ touchAction: 'pan-y' }}>
         <Lanyard position={[2, 0, 20]} gravity={[0, -40, 0]} frontImage={fotoProfil} />
       </div>
 

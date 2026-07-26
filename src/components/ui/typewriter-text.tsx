@@ -11,16 +11,16 @@ export function TypewriterText({ text, className = "", delay = 0 }: TypewriterTe
 
   return (
     <motion.p
+      key={text}
       className={className}
       initial="hidden"
-      whileInView="visible"
-      viewport={{ once: true }}
+      animate="visible"
       variants={{
         hidden: { opacity: 1 },
         visible: {
           opacity: 1,
           transition: {
-            staggerChildren: 0.03,
+            staggerChildren: 0.015,
             delayChildren: delay,
           },
         },

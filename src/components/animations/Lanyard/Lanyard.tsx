@@ -74,8 +74,9 @@ export default function Lanyard({
   }, []);
 
   return (
-    <div className="relative z-0 w-full h-screen flex justify-center items-center transform scale-100 origin-center">
+    <div className="relative z-0 w-full h-full min-h-[350px] flex justify-center items-center transform scale-100 origin-center touch-pan-y" style={{ touchAction: 'pan-y' }}>
       <Canvas
+        style={{ touchAction: 'pan-y' }}
         camera={{ position, fov }}
         dpr={[1, isMobile ? 1.5 : 2]}
         gl={{ alpha: transparent }}
@@ -212,7 +213,7 @@ function Band({
       const rw = rect.w * W;
       const rh = rect.h * H;
       const pick = imageFit === 'contain' ? Math.min : Math.max;
-      const scale = pick(rw / img.width, rh / img.height);
+      const scale = pick(rw / img.width, rh / img.height) * 1.18; // Enlarge photo on card
       const dw = img.width * scale;
       const dh = img.height * scale;
       const dx = rx + (rw - dw) / 2;
@@ -225,7 +226,56 @@ function Band({
       ctx.restore();
     };
 
-    if (frontImage && frontTex.image) drawFitted(frontTex.image, FRONT_UV_RECT);
+    if (frontImage && frontTex.image) {
+      drawFitted(frontTex.image, FRONT_UV_RECT);
+
+      // Render blurred transparent badge with 0081361735 in top-right corner of lanyard
+      const rx = FRONT_UV_RECT.x * W;
+      const ry = FRONT_UV_RECT.y * H;
+      const rw = FRONT_UV_RECT.w * W;
+      const sf = W / 1024;
+      const badgeText = "0081361735";
+
+      ctx.save();
+      ctx.font = `bold ${Math.round(24 * sf)}px monospace`;
+      const textWidth = ctx.measureText(badgeText).width;
+      const badgeW = textWidth + Math.round(24 * sf);
+      const badgeH = Math.round(38 * sf);
+      const badgeX = rx + rw - badgeW - Math.round(20 * sf);
+      const badgeY = ry + Math.round(20 * sf);
+
+      // Glassmorphism blurred transparent background
+      ctx.fillStyle = "rgba(10, 15, 30, 0.65)";
+      ctx.shadowColor = "rgba(0, 0, 0, 0.5)";
+      ctx.shadowBlur = 10 * sf;
+
+      const r = Math.round(16 * sf);
+      ctx.beginPath();
+      ctx.moveTo(badgeX + r, badgeY);
+      ctx.lineTo(badgeX + badgeW - r, badgeY);
+      ctx.quadraticCurveTo(badgeX + badgeW, badgeY, badgeX + badgeW, badgeY + r);
+      ctx.lineTo(badgeX + badgeW, badgeY + badgeH - r);
+      ctx.quadraticCurveTo(badgeX + badgeW, badgeY + badgeH, badgeX + badgeW - r, badgeY + badgeH);
+      ctx.lineTo(badgeX + r, badgeY + badgeH);
+      ctx.quadraticCurveTo(badgeX, badgeY + badgeH, badgeX, badgeY + badgeH - r);
+      ctx.lineTo(badgeX, badgeY + r);
+      ctx.quadraticCurveTo(badgeX, badgeY, badgeX + r, badgeY);
+      ctx.closePath();
+      ctx.fill();
+
+      // Glass border
+      ctx.strokeStyle = "rgba(255, 255, 255, 0.4)";
+      ctx.lineWidth = Math.max(1, 2 * sf);
+      ctx.stroke();
+
+      // Badge text
+      ctx.shadowBlur = 0;
+      ctx.fillStyle = "#38BDF8";
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText(badgeText, badgeX + badgeW / 2, badgeY + badgeH / 2 + Math.round(1 * sf));
+      ctx.restore();
+    }
     if (backImage && backTex.image) drawFitted(backTex.image, BACK_UV_RECT);
 
     const composite = new THREE.CanvasTexture(canvas);
@@ -312,7 +362,7 @@ function Band({
         >
           <CuboidCollider args={[0.8, 1.125, 0.01]} />
           <group
-            scale={2.25}
+            scale={2.6}
             position={[0, -1.2, -0.05]}
             onPointerOver={() => hover(true)}
             onPointerOut={() => hover(false)}

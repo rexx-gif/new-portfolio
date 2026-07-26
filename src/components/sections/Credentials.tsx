@@ -59,11 +59,11 @@ export default function Credentials() {
   const { t } = useLanguage()
 
   return (
-    <section id="credentials" className="py-12 md:py-20 px-4 md:px-8 max-w-7xl mx-auto scroll-mt-20">
+    <section id="credentials" className="py-10 md:py-16 px-4 md:px-8 max-w-5xl mx-auto scroll-mt-20">
       <motion.div
         initial={{ opacity: 0, y: 20 }}
         whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true }}
+        viewport={{ amount: 0.2 }}
         transition={{ duration: 0.5 }}
       >
         <div className="mb-12 flex flex-col md:flex-row md:items-end justify-between gap-4">

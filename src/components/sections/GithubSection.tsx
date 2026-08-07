@@ -128,13 +128,28 @@ const DEFAULT_CONTRIBUTORS: Contributor[] = [
         if (contributorsRes.status === 'fulfilled' && contributorsRes.value.ok) {
           const contributorsData = await contributorsRes.value.json()
           if (Array.isArray(contributorsData) && contributorsData.length > 0) {
-            const filtered = contributorsData.filter((u: Contributor) => u.login.toLowerCase() !== 'rexxrawr')
-            setContributors(filtered)
+            const hasOwner = contributorsData.some(
+              (u: Contributor) => u.login.toLowerCase() === GITHUB_USERNAME.toLowerCase()
+            )
+            let list = [...contributorsData]
+            if (!hasOwner) {
+              list = [
+                {
+                  id: 185449885,
+                  login: GITHUB_USERNAME,
+                  avatar_url: `https://github.com/${GITHUB_USERNAME}.png`,
+                  html_url: `https://github.com/${GITHUB_USERNAME}`,
+                  contributions: 42
+                },
+                ...list
+              ]
+            }
+            setContributors(list)
           } else {
-            setContributors(DEFAULT_CONTRIBUTORS.filter((u: Contributor) => u.login.toLowerCase() !== 'rexxrawr'))
+            setContributors(DEFAULT_CONTRIBUTORS)
           }
         } else {
-          setContributors(DEFAULT_CONTRIBUTORS.filter((u: Contributor) => u.login.toLowerCase() !== 'rexxrawr'))
+          setContributors(DEFAULT_CONTRIBUTORS)
         }
 
         if (profileRes.status === 'fulfilled' && profileRes.value.ok) {
@@ -156,135 +171,102 @@ const DEFAULT_CONTRIBUTORS: Contributor[] = [
   }, [])
 
   return (
-    <section id="github" className="py-12 md:py-20 px-4 md:px-8 max-w-4xl mx-auto my-4 scroll-mt-20 relative">
-      {/* Ambient background lights */}
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-80 h-80 bg-primary/10 rounded-full blur-[130px] pointer-events-none -z-10" />
-
+    <section id="github" className="py-16 md:py-24 px-4 md:px-8 max-w-4xl mx-auto scroll-mt-20">
       <motion.div
         initial={{ opacity: 0, y: 20 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ amount: 0.2 }}
         transition={{ duration: 0.5 }}
       >
-        <div className="text-center mb-8 relative">
-          <div className="inline-block font-mono text-xs text-primary/80 mb-2 bg-primary/10 px-3 py-1 rounded-full border border-primary/20 flex items-center justify-center gap-2 max-w-fit mx-auto">
-            <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg>
-            <span>Open Source Repository</span>
-          </div>
-          <h2 className="text-2xl md:text-3xl font-bold mb-2 tracking-tight">GitHub Activity</h2>
-          <p className="text-muted-foreground text-sm max-w-xl mx-auto">
-            Live commit history & collaborator list from project repository.
+        <div className="mb-8">
+          <h2 className="text-2xl md:text-3xl font-bold tracking-tight mb-2">GitHub Activity</h2>
+          <p className="text-muted-foreground text-sm">
+            Recent commits and collaborators from active repositories.
           </p>
         </div>
         
-        {/* Full Landscape GitHub Terminal Window */}
-        <div className="w-full flex flex-col rounded-2xl overflow-hidden border border-border/50 bg-[#0C0C0C] shadow-2xl">
-          {/* Terminal Header Bar */}
-          <div className="flex items-center justify-between px-4 py-3 bg-[#1A1A1A] border-b border-white/10">
-            <div className="flex items-center gap-2">
-              <div className="w-3 h-3 rounded-full bg-red-500"></div>
-              <div className="w-3 h-3 rounded-full bg-yellow-500"></div>
-              <div className="w-3 h-3 rounded-full bg-green-500"></div>
-              <span className="ml-2 text-xs font-mono text-white/60">{GITHUB_USERNAME}@{REPO_NAME} ~ bash</span>
-            </div>
+        {loadingGit ? (
+          <div className="flex items-center justify-center py-16">
+            <Loader2 className="w-5 h-5 animate-spin text-muted-foreground" />
+          </div>
+        ) : (
+          <div className="space-y-6">
+            {/* Profile Card */}
             {profile && (
               <a 
-                href={profile.html_url} 
-                target="_blank" 
-                rel="noopener noreferrer" 
-                className="flex items-center gap-2 text-xs font-mono text-primary/80 hover:text-primary transition-colors bg-primary/10 px-2.5 py-1 rounded-full border border-primary/20"
+                href={profile.html_url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center gap-4 p-5 rounded-2xl border border-border/80 bg-card/70 backdrop-blur-md hover:border-foreground/20 transition-all duration-300 shadow-lg shadow-black/5"
               >
-                <span>@{profile.login}</span>
-                <span className="text-muted-foreground">• {profile.public_repos} repos</span>
+                <img src={profile.avatar_url} alt={profile.name} className="w-12 h-12 rounded-full ring-1 ring-border" />
+                <div className="flex-1 min-w-0">
+                  <div className="font-semibold text-sm tracking-tight">{profile.name || profile.login}</div>
+                  <div className="text-xs text-muted-foreground truncate mt-0.5">{profile.bio}</div>
+                </div>
+                <div className="flex items-center gap-4 text-xs font-medium text-muted-foreground shrink-0 bg-secondary/50 px-3 py-1.5 rounded-full border border-border/40">
+                  <span>{profile.public_repos} repos</span>
+                  <span>{profile.followers} followers</span>
+                </div>
               </a>
             )}
-          </div>
-          
-          <div className="p-4 md:p-6 font-mono text-xs md:text-sm text-green-400 overflow-hidden flex flex-col space-y-6">
-            
-            {loadingGit ? (
-              <div className="flex items-center justify-center py-12">
-                <Loader2 className="w-8 h-8 animate-spin text-green-500" />
-              </div>
-            ) : (
-              <>
-                {/* Commits Section */}
-                <div>
-                  <div className="flex items-center text-green-400 mb-3 flex-wrap gap-1">
-                    <span className="text-blue-400">{GITHUB_USERNAME}@ubuntu</span>
-                    <span className="text-white">~/PKL-POS$</span>
-                    <span className="text-green-300">git log --oneline -n 3</span>
-                  </div>
-                  <div className="space-y-3 pl-3 border-l-2 border-green-500/30 ml-1">
-                    {commits.length > 0 ? (
-                      commits.map((c) => (
-                        <div key={c.sha} className="group">
-                          <a href={c.html_url} target="_blank" rel="noopener noreferrer" className="flex items-start gap-2 hover:bg-green-500/10 p-1.5 rounded transition-colors -ml-1">
-                            <span className="text-yellow-300 font-bold shrink-0">{c.sha.substring(0, 7)}</span>
-                            <span className="text-gray-200 group-hover:text-white transition-colors">{c.commit.message}</span>
-                          </a>
-                          <div className="text-[11px] text-green-500/70 mt-0.5 flex items-center gap-2 pl-1">
-                            <span>- {c.commit.author.name}</span>
-                            <span className="text-gray-500">({new Date(c.commit.author.date).toLocaleDateString()})</span>
-                          </div>
+
+            {/* Recent Commits */}
+            <div className="bg-card/70 backdrop-blur-md border border-border/80 p-5 rounded-2xl shadow-lg shadow-black/5">
+              <h3 className="text-sm font-semibold mb-3 tracking-tight">Recent Commits</h3>
+              <div className="space-y-1">
+                {commits.length > 0 ? (
+                  commits.map((c) => (
+                    <a 
+                      key={c.sha}
+                      href={c.html_url} 
+                      target="_blank" 
+                      rel="noopener noreferrer" 
+                      className="flex items-start gap-3 p-3 rounded-xl hover:bg-secondary/60 transition-all duration-200 group"
+                    >
+                      <span className="text-xs text-muted-foreground font-mono shrink-0 mt-0.5 bg-secondary px-2 py-0.5 rounded-md border border-border/40">{c.sha.substring(0, 7)}</span>
+                      <div className="flex-1 min-w-0">
+                        <span className="text-sm font-medium text-foreground group-hover:text-foreground/90 line-clamp-1">{c.commit.message}</span>
+                        <div className="text-[11px] text-muted-foreground mt-0.5">
+                          {c.commit.author.name}, {new Date(c.commit.author.date).toLocaleDateString()}
                         </div>
-                      ))
-                    ) : (
-                      <div className="text-gray-500">No commits found.</div>
-                    )}
-                  </div>
-                </div>
-
-                {/* Collaborators / Contributors Section */}
-                <div>
-                  <div className="flex items-center text-green-400 mb-3 mt-2 flex-wrap gap-1">
-                    <span className="text-blue-400">{GITHUB_USERNAME}@ubuntu</span>
-                    <span className="text-white">~/PKL-POS$</span>
-                    <span className="text-green-300">cat collaborators.json</span>
-                  </div>
-                  <div className="pl-3 border-l-2 border-green-500/30 ml-1">
-                    {contributors.filter((user) => user.login.toLowerCase() !== 'rexxrawr').length > 0 ? (
-                      <div className="flex flex-wrap gap-3 py-1">
-                        {contributors
-                          .filter((user) => user.login.toLowerCase() !== 'rexxrawr')
-                          .map((user) => (
-                          <a 
-                            key={user.id} 
-                            href={user.html_url}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="flex items-center gap-3 bg-white/5 hover:bg-green-500/10 px-3 py-2 rounded-xl transition-all border border-white/10 hover:border-green-500/40 shadow-sm"
-                          >
-                            <img src={user.avatar_url} alt={user.login} className="w-8 h-8 rounded-full border border-green-500/40" />
-                            <div className="flex flex-col">
-                              <span className="text-green-300 font-bold text-xs">{user.login}</span>
-                              <span className="text-[10px] text-gray-400">{user.contributions} commits</span>
-                            </div>
-                          </a>
-                        ))}
                       </div>
-                    ) : (
-                      <div className="text-gray-500">No collaborators found.</div>
-                    )}
-                  </div>
-                </div>
+                    </a>
+                  ))
+                ) : (
+                  <div className="text-sm text-muted-foreground p-3">No commits found.</div>
+                )}
+              </div>
+            </div>
 
-                {/* Active Blinking Cursor Prompt Line */}
-                <div className="flex items-center text-green-400 mt-2 flex-wrap gap-1 pt-2 border-t border-white/5">
-                  <span className="text-blue-400">{GITHUB_USERNAME}@ubuntu</span>
-                  <span className="text-white">~/PKL-POS$</span>
-                  <motion.span 
-                    className="inline-block w-2.5 h-4 bg-green-500"
-                    animate={{ opacity: [1, 0] }}
-                    transition={{ repeat: Infinity, duration: 0.8, ease: "linear" }}
-                  />
+            {/* Contributors */}
+            {contributors.length > 0 && (
+              <div className="bg-card/70 backdrop-blur-md border border-border/80 p-5 rounded-2xl shadow-lg shadow-black/5">
+                <h3 className="text-sm font-semibold mb-3 tracking-tight">Collaborators</h3>
+                <div className="flex flex-wrap gap-2">
+                  {contributors.map((user) => (
+                    <a 
+                      key={user.id} 
+                      href={user.html_url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="flex items-center gap-2 px-3 py-1.5 rounded-full border border-border/60 bg-secondary/40 hover:bg-secondary/80 transition-all text-xs"
+                    >
+                      <img src={user.avatar_url} alt={user.login} className="w-5 h-5 rounded-full" />
+                      <div>
+                        <span className="font-medium text-foreground">{user.login}</span>
+                        <span className="text-[10px] text-muted-foreground ml-1.5">{user.contributions} commits</span>
+                      </div>
+                    </a>
+                  ))}
                 </div>
-              </>
+              </div>
             )}
           </div>
-        </div>
+        )}
 
       </motion.div>
     </section>
   )
 }
+

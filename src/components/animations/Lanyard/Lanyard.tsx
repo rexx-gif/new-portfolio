@@ -1,6 +1,6 @@
 /* eslint-disable react/no-unknown-property */
 'use client';
-import { useEffect, useMemo, useRef, useState, Suspense } from 'react';
+import { useEffect, useMemo, useRef, useState, Suspense, Component, type ReactNode } from 'react';
 import { Canvas, extend, useFrame, type ThreeElement, type ThreeEvent } from '@react-three/fiber';
 import { useGLTF, useTexture, Environment, Lightformer } from '@react-three/drei';
 import {
@@ -15,7 +15,24 @@ import {
 } from '@react-three/rapier';
 import { MeshLineGeometry, MeshLineMaterial } from 'meshline';
 import * as THREE from 'three';
-import { Html } from '@react-three/drei';
+
+// Error boundary to prevent 3D Canvas crashes from breaking the entire page on refresh
+class LanyardErrorBoundary extends Component<{ children: ReactNode }, { hasError: boolean }> {
+  constructor(props: { children: ReactNode }) {
+    super(props);
+    this.state = { hasError: false };
+  }
+  static getDerivedStateFromError() {
+    return { hasError: true };
+  }
+  componentDidCatch(error: any) {
+    console.warn("Lanyard 3D Canvas encountered an error:", error);
+  }
+  render() {
+    if (this.state.hasError) return null;
+    return this.props.children;
+  }
+}
 
 // replace with your own imports, see the usage snippet for details
 import cardGLB from './card.glb?url';
@@ -75,57 +92,59 @@ export default function Lanyard({
 
   return (
     <div className="relative z-0 w-full h-full min-h-[350px] flex justify-center items-center transform scale-100 origin-center touch-pan-y" style={{ touchAction: 'pan-y' }}>
-      <Canvas
-        style={{ touchAction: 'pan-y' }}
-        camera={{ position, fov }}
-        dpr={[1, isMobile ? 1.5 : 2]}
-        gl={{ alpha: transparent }}
-        onCreated={({ gl }) => gl.setClearColor(new THREE.Color(0x000000), transparent ? 0 : 1)}
-      >
-        <Suspense fallback={null}>
-          <ambientLight intensity={Math.PI} />
-          <Physics gravity={gravity} timeStep={isMobile ? 1 / 30 : 1 / 60}>
-            <Band
-              isMobile={isMobile}
-              frontImage={frontImage}
-              backImage={backImage}
-              imageFit={imageFit}
-              lanyardImage={lanyardImage}
-              lanyardWidth={lanyardWidth}
-            />
-          </Physics>
-          <Environment blur={0.75}>
-            <Lightformer
-              intensity={2}
-              color="white"
-              position={[0, -1, 5]}
-              rotation={[0, 0, Math.PI / 3]}
-              scale={[100, 0.1, 1]}
-            />
-            <Lightformer
-              intensity={3}
-              color="white"
-              position={[-1, -1, 1]}
-              rotation={[0, 0, Math.PI / 3]}
-              scale={[100, 0.1, 1]}
-            />
-            <Lightformer
-              intensity={3}
-              color="white"
-              position={[1, 1, 1]}
-              rotation={[0, 0, Math.PI / 3]}
-              scale={[100, 0.1, 1]}
-            />
-            <Lightformer
-              intensity={10}
-              color="white"
-              position={[-10, 0, 14]}
-              rotation={[0, Math.PI / 2, Math.PI / 3]}
-              scale={[100, 10, 1]}
-            />
-          </Environment>
-        </Suspense>
-      </Canvas>
+      <LanyardErrorBoundary>
+        <Canvas
+          style={{ touchAction: 'pan-y' }}
+          camera={{ position, fov }}
+          dpr={[1, isMobile ? 1.5 : 2]}
+          gl={{ alpha: transparent }}
+          onCreated={({ gl }) => gl.setClearColor(new THREE.Color(0x000000), transparent ? 0 : 1)}
+        >
+          <Suspense fallback={null}>
+            <ambientLight intensity={Math.PI} />
+            <Physics gravity={gravity} timeStep={isMobile ? 1 / 30 : 1 / 60}>
+              <Band
+                isMobile={isMobile}
+                frontImage={frontImage}
+                backImage={backImage}
+                imageFit={imageFit}
+                lanyardImage={lanyardImage}
+                lanyardWidth={lanyardWidth}
+              />
+            </Physics>
+            <Environment blur={0.75}>
+              <Lightformer
+                intensity={2}
+                color="white"
+                position={[0, -1, 5]}
+                rotation={[0, 0, Math.PI / 3]}
+                scale={[100, 0.1, 1]}
+              />
+              <Lightformer
+                intensity={3}
+                color="white"
+                position={[-1, -1, 1]}
+                rotation={[0, 0, Math.PI / 3]}
+                scale={[100, 0.1, 1]}
+              />
+              <Lightformer
+                intensity={3}
+                color="white"
+                position={[1, 1, 1]}
+                rotation={[0, 0, Math.PI / 3]}
+                scale={[100, 0.1, 1]}
+              />
+              <Lightformer
+                intensity={10}
+                color="white"
+                position={[-10, 0, 14]}
+                rotation={[0, Math.PI / 2, Math.PI / 3]}
+                scale={[100, 10, 1]}
+              />
+            </Environment>
+          </Suspense>
+        </Canvas>
+      </LanyardErrorBoundary>
     </div>
   );
 }
@@ -193,98 +212,65 @@ function Band({
   // Composite the front/back images into the card's texture atlas (front = left
   // half, back = right half). Each image is drawn aspect-preserving (no stretch).
   const cardMap = useMemo(() => {
-    const baseMap = materials.base.map as THREE.Texture;
-    if (!frontImage && !backImage) return baseMap;
+    const baseMap = materials?.base?.map as THREE.Texture;
+    if (!baseMap || (!frontImage && !backImage)) return baseMap;
 
     const baseImg = baseMap.image as any;
+    if (!baseImg || !baseImg.width || !baseImg.height) return baseMap;
+
     const W = baseImg.width;
     const H = baseImg.height;
+    if (!W || !H || W <= 0 || H <= 0) return baseMap;
+
     const canvas = document.createElement('canvas');
     canvas.width = W;
     canvas.height = H;
     const ctx = canvas.getContext('2d');
     if (!ctx) return baseMap;
-    // Keep the original baked atlas for the card edges and any untouched face.
-    ctx.drawImage(baseImg, 0, 0, W, H);
 
-    const drawFitted = (img: any, rect: typeof FRONT_UV_RECT) => {
-      const rx = rect.x * W;
-      const ry = rect.y * H;
-      const rw = rect.w * W;
-      const rh = rect.h * H;
-      const pick = imageFit === 'contain' ? Math.min : Math.max;
-      const scale = pick(rw / img.width, rh / img.height) * 1.18; // Enlarge photo on card
-      const dw = img.width * scale;
-      const dh = img.height * scale;
-      const dx = rx + (rw - dw) / 2;
-      const dy = ry + (rh - dh) / 2;
-      ctx.save();
-      ctx.beginPath();
-      ctx.rect(rx, ry, rw, rh);
-      ctx.clip();
-      ctx.drawImage(img, dx, dy, dw, dh);
-      ctx.restore();
-    };
+    try {
+      // Keep the original baked atlas for the card edges and any untouched face.
+      ctx.drawImage(baseImg, 0, 0, W, H);
 
-    if (frontImage && frontTex.image) {
-      drawFitted(frontTex.image, FRONT_UV_RECT);
+      const drawFitted = (img: any, rect: typeof FRONT_UV_RECT) => {
+        if (!img || !img.width || !img.height || img.width <= 0 || img.height <= 0) return;
+        const rx = rect.x * W;
+        const ry = rect.y * H;
+        const rw = rect.w * W;
+        const rh = rect.h * H;
+        const pick = imageFit === 'contain' ? Math.min : Math.max;
+        const scale = pick(rw / img.width, rh / img.height) * 1.18;
+        if (!isFinite(scale) || scale <= 0) return;
+        const dw = img.width * scale;
+        const dh = img.height * scale;
+        const dx = rx + (rw - dw) / 2;
+        const dy = ry + (rh - dh) / 2;
+        ctx.save();
+        ctx.beginPath();
+        ctx.rect(rx, ry, rw, rh);
+        ctx.clip();
+        ctx.drawImage(img, dx, dy, dw, dh);
+        ctx.restore();
+      };
 
-      // Render blurred transparent badge with 0081361735 in top-right corner of lanyard
-      const rx = FRONT_UV_RECT.x * W;
-      const ry = FRONT_UV_RECT.y * H;
-      const rw = FRONT_UV_RECT.w * W;
-      const sf = W / 1024;
-      const badgeText = "0081361735";
+      if (frontImage && frontTex && frontTex.image) {
+        drawFitted(frontTex.image, FRONT_UV_RECT);
+      }
+      if (backImage && backTex && backTex.image) {
+        drawFitted(backTex.image, BACK_UV_RECT);
+      }
 
-      ctx.save();
-      ctx.font = `bold ${Math.round(24 * sf)}px monospace`;
-      const textWidth = ctx.measureText(badgeText).width;
-      const badgeW = textWidth + Math.round(24 * sf);
-      const badgeH = Math.round(38 * sf);
-      const badgeX = rx + rw - badgeW - Math.round(20 * sf);
-      const badgeY = ry + Math.round(20 * sf);
-
-      // Glassmorphism blurred transparent background
-      ctx.fillStyle = "rgba(10, 15, 30, 0.65)";
-      ctx.shadowColor = "rgba(0, 0, 0, 0.5)";
-      ctx.shadowBlur = 10 * sf;
-
-      const r = Math.round(16 * sf);
-      ctx.beginPath();
-      ctx.moveTo(badgeX + r, badgeY);
-      ctx.lineTo(badgeX + badgeW - r, badgeY);
-      ctx.quadraticCurveTo(badgeX + badgeW, badgeY, badgeX + badgeW, badgeY + r);
-      ctx.lineTo(badgeX + badgeW, badgeY + badgeH - r);
-      ctx.quadraticCurveTo(badgeX + badgeW, badgeY + badgeH, badgeX + badgeW - r, badgeY + badgeH);
-      ctx.lineTo(badgeX + r, badgeY + badgeH);
-      ctx.quadraticCurveTo(badgeX, badgeY + badgeH, badgeX, badgeY + badgeH - r);
-      ctx.lineTo(badgeX, badgeY + r);
-      ctx.quadraticCurveTo(badgeX, badgeY, badgeX + r, badgeY);
-      ctx.closePath();
-      ctx.fill();
-
-      // Glass border
-      ctx.strokeStyle = "rgba(255, 255, 255, 0.4)";
-      ctx.lineWidth = Math.max(1, 2 * sf);
-      ctx.stroke();
-
-      // Badge text
-      ctx.shadowBlur = 0;
-      ctx.fillStyle = "#38BDF8";
-      ctx.textAlign = "center";
-      ctx.textBaseline = "middle";
-      ctx.fillText(badgeText, badgeX + badgeW / 2, badgeY + badgeH / 2 + Math.round(1 * sf));
-      ctx.restore();
+      const composite = new THREE.CanvasTexture(canvas);
+      composite.colorSpace = THREE.SRGBColorSpace;
+      composite.flipY = baseMap.flipY;
+      composite.anisotropy = 16;
+      composite.needsUpdate = true;
+      return composite;
+    } catch (e) {
+      console.warn("Card texture compositing skipped:", e);
+      return baseMap;
     }
-    if (backImage && backTex.image) drawFitted(backTex.image, BACK_UV_RECT);
-
-    const composite = new THREE.CanvasTexture(canvas);
-    composite.colorSpace = THREE.SRGBColorSpace;
-    composite.flipY = baseMap.flipY;
-    composite.anisotropy = 16;
-    composite.needsUpdate = true;
-    return composite;
-  }, [frontImage, backImage, imageFit, frontTex, backTex, materials.base.map]);
+  }, [frontImage, backImage, imageFit, frontTex, backTex, materials?.base?.map]);
   const [curve] = useState(
     () =>
       new THREE.CatmullRomCurve3([new THREE.Vector3(), new THREE.Vector3(), new THREE.Vector3(), new THREE.Vector3()])
@@ -362,8 +348,8 @@ function Band({
         >
           <CuboidCollider args={[0.8, 1.125, 0.01]} />
           <group
-            scale={2.6}
-            position={[0, -1.2, -0.05]}
+            scale={3.3}
+            position={[0, -1.35, -0.05]}
             onPointerOver={() => hover(true)}
             onPointerOut={() => hover(false)}
             onPointerUp={(e: ThreeEvent<PointerEvent>) => {
@@ -384,31 +370,18 @@ function Band({
                 roughness={0.9}
                 metalness={0.8}
               />
-              <Html
-                transform
-                position={[0, 0, 0.01]}
-                rotation={[0, 0, 0]}
-                scale={0.1}
-                occlude
-              >
-                <div className="w-48 h-64 bg-transparent flex flex-col items-center justify-end pb-8 opacity-80 pointer-events-none">
-                  <div className="bg-primary/90 text-primary-foreground text-xl font-bold px-4 py-2 rounded-xl shadow-lg border border-primary/20 backdrop-blur-md">
-                    NIS: 123456
-                  </div>
-                </div>
-              </Html>
             </mesh>
             <mesh geometry={nodes.clip.geometry} material={materials.metal} material-roughness={0.3} />
             <mesh geometry={nodes.clamp.geometry} material={materials.metal} />
           </group>
         </RigidBody>
       </group>
-      <mesh ref={band}>
+      <mesh ref={band} renderOrder={-1}>
         <meshLineGeometry />
         {/* @ts-expect-error args is not required when passing props in R3F */}
         <meshLineMaterial
           color="white"
-          depthTest={false}
+          depthTest={true}
           resolution={isMobile ? [1000, 2000] : [1000, 1000]}
           useMap={1}
           map={texture}

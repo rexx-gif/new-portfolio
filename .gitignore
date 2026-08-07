@@ -22,3 +22,10 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Skills & Agents directories
+.agents
+.agents/
+skills/
+.skills/
+

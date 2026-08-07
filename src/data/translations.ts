@@ -5,31 +5,38 @@ export const translations = {
     // Navigation
     nav: {
       about: "About",
+      services: "Services",
+      work: "Work",
       experience: "Experience",
       credentials: "Credentials",
-      work: "Work",
+      process: "Process",
       contact: "Contact"
     },
     // Hero
     hero: {
-      greeting: "Hai, I'm",
-      role: "Fullstack Developer",
-      available: "Available for work",
-      description: "Specializing in high-performance Web apps and pixel-perfect custom Flutter UI. Building robust digital solutions tailored to your needs.",
-      viewProjects: "View Projects",
-      contactMe: "Contact Me",
+      greeting: "Hi, I'm",
+      role: "Fullstack & Mobile Developer",
+      available: "Available for work & freelance",
+      description: "Crafting high-performance web applications and pixel-perfect Flutter mobile experiences. Turning complex ideas into elegant digital products.",
+      viewProjects: "Explore Selected Work",
+      contactMe: "Let's Connect",
       downloadCV: "Download CV",
       scroll: "Scroll"
     },
+    // Services
+    services: {
+      title: "Core Capabilities",
+      subtitle: "Specialized services tailored for modern web, mobile, and digital products."
+    },
     // About
     about: {
-      title: "About & Environment",
+      title: "About & Setup",
       background: "Background",
-      backgroundDesc1: "I am Septiyan Bintang Ramadhan Putra, a passionate Web and Mobile Developer from SMKN 1 Bondowoso. Through my industrial internship (PKL) and personal ventures, I've successfully built production-ready applications, optimized complex UI components, and delivered robust backend architectures.",
-      backgroundDesc2: "My focus lies in creating scalable and maintainable solutions that provide a seamless user experience.",
+      backgroundDesc1: "I am Septiyan Bintang Ramadhan Putra, a Web and Mobile Developer from SMKN 1 Bondowoso. Through industrial internships (PKL) and independent projects, I build production-grade web platforms and cross-platform mobile apps.",
+      backgroundDesc2: "Focusing on clean architecture, intuitive user interfaces, and scalable codebases.",
       webDev: "Web Developer",
       mobileDev: "Mobile Developer",
-      setup: "Setup & Workflow",
+      setup: "Setup & Environment",
       os: "OS Environment",
       hardware: "Hardware",
       primaryTool: "Primary Tool",
@@ -38,21 +45,26 @@ export const translations = {
       mobile: "Mobile",
       system: "System & Tools"
     },
+    // Process
+    process: {
+      title: "How I Build",
+      subtitle: "A structured engineering approach from initial concept to deployment."
+    },
     // Experience
     experience: {
       title: "Experience & Education",
-      subtitle: "My journey in software development."
+      subtitle: "My technical growth and academic milestone timeline."
     },
     // Credentials
     credentials: {
-      title: "Credentials & Certifications",
-      subtitle: "Recognitions of my skills and continuous learning.",
+      title: "Credentials & Awards",
+      subtitle: "Recognitions of technical excellence and continuous learning.",
       verify: "Verify Certificate"
     },
     // Projects
     projects: {
       title: "Featured Projects",
-      subtitle: "Recent work showcasing my expertise in web and mobile development.",
+      subtitle: "Curated work showcasing fullstack web and mobile engineering capabilities.",
       problem: "Problem",
       solution: "Solution",
       technicalHighlight: "Technical Highlight",
@@ -62,9 +74,9 @@ export const translations = {
     },
     // Contact
     contact: {
-      badge: 'echo "Let\'s Connect"',
-      title: "Let's Build Something Cool.",
-      subtitle: "Have a project in mind, need a coding partner, or just want to chat about tech? My door is always open.",
+      badge: "Get In Touch",
+      title: "Let's Build Something Exceptional.",
+      subtitle: "Have an ambitious project, freelance opportunity, or tech inquiry? Feel free to reach out anytime.",
       whatsapp: "Chat on WhatsApp",
       email: "Send an Email",
       github: "Follow on GitHub"
@@ -74,31 +86,38 @@ export const translations = {
     // Navigation
     nav: {
       about: "Tentang",
+      services: "Layanan",
+      work: "Karya",
       experience: "Pengalaman",
       credentials: "Sertifikat",
-      work: "Karya",
+      process: "Proses",
       contact: "Kontak"
     },
     // Hero
     hero: {
       greeting: "Hai, Saya",
-      role: "Fullstack Developer",
-      available: "Tersedia untuk bekerja",
-      description: "Berpengalaman dalam membuat aplikasi Web berkinerja tinggi dan UI Flutter kustom yang presisi. Membangun solusi digital tangguh sesuai kebutuhan Anda.",
-      viewProjects: "Lihat Karya",
-      contactMe: "Hubungi Saya",
+      role: "Fullstack & Mobile Developer",
+      available: "Tersedia untuk proyek & kerja",
+      description: "Membuat aplikasi web berkinerja tinggi dan pengalaman mobile Flutter yang presisi. Mengubah ide kompleks menjadi produk digital yang elegan.",
+      viewProjects: "Jelajahi Karya",
+      contactMe: "Mari Terhubung",
       downloadCV: "Unduh CV",
       scroll: "Gulir"
     },
+    // Services
+    services: {
+      title: "Keahlian Utama",
+      subtitle: "Layanan terspesialisasi untuk pengembangan web, mobile, dan produk digital modern."
+    },
     // About
     about: {
-      title: "Tentang & Lingkungan",
+      title: "Tentang & Peralatan",
       background: "Latar Belakang",
-      backgroundDesc1: "Saya Septiyan Bintang Ramadhan Putra, seorang Web dan Mobile Developer yang antusias dari SMKN 1 Bondowoso. Melalui Praktik Kerja Lapangan (PKL) dan proyek pribadi, saya telah berhasil membuat aplikasi siap pakai, mengoptimalkan komponen UI yang kompleks, dan memberikan arsitektur backend yang tangguh.",
-      backgroundDesc2: "Fokus saya adalah menciptakan solusi yang terukur dan mudah dikelola yang memberikan pengalaman pengguna yang mulus.",
+      backgroundDesc1: "Saya Septiyan Bintang Ramadhan Putra, Web & Mobile Developer dari SMKN 1 Bondowoso. Melalui PKL dan proyek independen, saya membangun platform web dan aplikasi mobile lintas platform kelas produksi.",
+      backgroundDesc2: "Berfokus pada arsitektur bersih, antarmuka intuitif, dan penulisan kode yang terukur.",
       webDev: "Web Developer",
       mobileDev: "Mobile Developer",
-      setup: "Alat & Alur Kerja",
+      setup: "Alat & Lingkungan",
       os: "Sistem Operasi",
       hardware: "Perangkat Keras",
       primaryTool: "Alat Utama",
@@ -107,21 +126,26 @@ export const translations = {
       mobile: "Mobile",
       system: "Sistem & Alat"
     },
+    // Process
+    process: {
+      title: "Metode Kerja",
+      subtitle: "Pendekatan rekayasa terstruktur dari konsep awal hingga peluncuran."
+    },
     // Experience
     experience: {
       title: "Pengalaman & Pendidikan",
-      subtitle: "Perjalanan saya dalam pengembangan perangkat lunak."
+      subtitle: "Perkembangan teknis dan linimasa perjalanan pendidikan saya."
     },
     // Credentials
     credentials: {
       title: "Sertifikat & Penghargaan",
-      subtitle: "Pengakuan atas keahlian dan pembelajaran berkelanjutan saya.",
+      subtitle: "Pengakuan atas keahlian teknis dan kompetisi yang diraih.",
       verify: "Verifikasi Sertifikat"
     },
     // Projects
     projects: {
       title: "Proyek Pilihan",
-      subtitle: "Karya terbaru yang menunjukkan keahlian saya dalam pengembangan web dan mobile.",
+      subtitle: "Karya pilihan yang menampilkan keahlian pengembangan web dan mobile.",
       problem: "Masalah",
       solution: "Solusi",
       technicalHighlight: "Sorotan Teknis",
@@ -131,9 +155,9 @@ export const translations = {
     },
     // Contact
     contact: {
-      badge: 'echo "Mari Terhubung"',
-      title: "Mari Bangun Sesuatu yang Keren.",
-      subtitle: "Punya ide proyek, butuh partner coding, atau sekadar ingin ngobrol soal teknologi? Pintu saya selalu terbuka.",
+      badge: "Hubungi Saya",
+      title: "Mari Bangun Sesuatu yang Luar Biasa.",
+      subtitle: "Punya proyek menarik, peluang freelance, atau pertanyaan teknis? Jangan ragu untuk menghubungi saya.",
       whatsapp: "Chat di WhatsApp",
       email: "Kirim Email",
       github: "Ikuti di GitHub"

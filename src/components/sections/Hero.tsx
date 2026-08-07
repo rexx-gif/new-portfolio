@@ -6,7 +6,7 @@ import { Magnetic } from "../ui/magnetic"
 import { TypewriterText } from "../ui/typewriter-text"
 import fotoProfil from "../animations/Lanyard/foto.jpeg"
 import { useLanguage } from "../../hooks/use-language"
-import { ArrowUpRight, Mail, Sparkles, Award, Code2, Smartphone, CheckCircle2 } from "lucide-react"
+import { ArrowUpRight, Award, Code2, Smartphone, CheckCircle2 } from "lucide-react"
 
 export default function Hero() {
   const constraintsRef = useRef<HTMLDivElement>(null)

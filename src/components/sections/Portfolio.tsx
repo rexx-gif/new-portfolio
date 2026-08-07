@@ -1,4 +1,4 @@
-import { useState, useEffect, useCallback } from "react"
+import { useState, useCallback } from "react"
 import { Moon, Sun, Lock, Monitor } from "lucide-react"
 import { useTheme } from "../../hooks/use-theme"
 import { useLanguage } from "../../hooks/use-language"
@@ -21,7 +21,6 @@ import { motion, useScroll, useSpring } from "framer-motion"
 export default function Portfolio() {
   const { theme, setTheme } = useTheme()
   const { language, setLanguage, t } = useLanguage()
-  const [scrolled, setScrolled] = useState(false)
   const [loading, setLoading] = useState(true)
 
   const handleLoaderComplete = useCallback(() => {
@@ -38,16 +37,6 @@ export default function Portfolio() {
   const { showAdminModal, setShowAdminModal, handlePasscode } = useAdminShortcut()
   const [passcode, setPasscode] = useState('')
   const [error, setError] = useState(false)
-
-  useEffect(() => {
-    const handleScroll = () => {
-      setScrolled(window.scrollY > 50)
-    }
-    window.addEventListener("scroll", handleScroll)
-    return () => {
-      window.removeEventListener("scroll", handleScroll)
-    }
-  }, [])
 
   const submitPasscode = (e: React.FormEvent) => {
     e.preventDefault()
